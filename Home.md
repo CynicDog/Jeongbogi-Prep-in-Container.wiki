@@ -72,8 +72,5 @@ env x='() { :;}; echo Vulnerable' bash -c "echo Test"
 
 * If the output shows `Vulnerable` before `Test`, the Bash version is vulnerable.
 * If not, the Bash version has been patched.
-
-#### Why it matters
-
 * Shellshock allows remote code execution on servers running vulnerable Bash versions.
 * It's critical for information security engineers to understand this vulnerability for detection and mitigation.
