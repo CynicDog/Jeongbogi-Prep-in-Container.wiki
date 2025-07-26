@@ -7,7 +7,7 @@ This project sets up a **lightweight Ubuntu container lab** for practicing Linux
 ## Start the Container
 
 ```bash
-docker run -it --rm \
+ginsenglee@Ginsengs-MacBook-Air ~ % docker run -it --rm \
   --cap-add=NET_ADMIN \
   --cap-add=SYS_PTRACE \
   --security-opt seccomp=unconfined \
@@ -22,8 +22,8 @@ docker run -it --rm \
 > Ideal for security exam practice without installing anything heavy.
 
 ## Install Essential Network Packages
-```
-apt update && apt install -y \
+```bash
+root@48b8c0cccba8:~# apt update && apt install -y \
   iproute2 \
   iputils-ping \
   net-tools \
@@ -83,26 +83,31 @@ Linux provides two ways to create references to files: **hard links** and **symb
 ### 1. Create a Test File
 
 ```bash
-echo "Hello World!" > original.txt
+root@48b8c0cccba8:~# echo "Hello World!" > original.txt
 ````
 
 ### 2. Create a Hard Link
 
 ```bash
-ln original.txt hardlink.txt
+root@48b8c0cccba8:~# ln original.txt hardlink.txt
 ```
 
 ```bash
-ls -li
+root@48b8c0cccba8:~# ls -li
+total 8
+33648841 -rw-r--r-- 2 root root 13 Jul 26 21:35 hardlink.txt
+33648841 -rw-r--r-- 2 root root 13 Jul 26 21:35 original.txt
 ```
 
-> `original.txt` and `hardlink.txt` will have the **same inode number**.
+> `original.txt` and `hardlink.txt` will have the **same inode number** (`33648841`).
 > This means they both point to the **same data on disk**.
 > Editing or deleting one **doesn't affect** the other.
 
 ```bash
-echo "updated!" >> hardlink.txt
-cat original.txt
+root@48b8c0cccba8:~# echo "updated!" >> hardlink.txt  
+root@48b8c0cccba8:~# cat original.txt 
+Hello World!
+updated!
 ```
 
 > You'll see the change in both — because they are the **same file** at the filesystem level.
@@ -110,11 +115,15 @@ cat original.txt
 ### 3. Create a Symbolic Link
 
 ```bash
-ln -s original.txt symlink.txt
+root@48b8c0cccba8:~# ln -s original.txt symlink.txt
 ```
 
 ```bash
-ls -l
+root@48b8c0cccba8:~# ls -l 
+total 8
+-rw-r--r-- 2 root root 22 Jul 26 21:37 hardlink.txt
+-rw-r--r-- 2 root root 22 Jul 26 21:37 original.txt
+lrwxrwxrwx 1 root root 12 Jul 26 21:39 symlink.txt -> original.txt
 ```
 
 > `symlink.txt` will show something like: `symlink.txt -> original.txt`.
@@ -123,8 +132,16 @@ ls -l
 ### 4. Delete the Original File
 
 ```bash
-rm original.txt
-ls -l
+root@48b8c0cccba8:~# rm original.txt
+root@48b8c0cccba8:~# ls -li 
+total 4
+33648841 -rw-r--r-- 1 root root 22 Jul 26 21:37 hardlink.txt
+33648843 lrwxrwxrwx 1 root root 12 Jul 26 21:39 symlink.txt -> original.txt
+```
+
+```bash
+root@48b8c0cccba8:~# cat symlink.txt 
+cat: symlink.txt: No such file or directory
 ```
 
 > Now:
