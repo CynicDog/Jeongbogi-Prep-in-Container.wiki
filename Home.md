@@ -34,7 +34,7 @@ apt update && apt install -y \
   vim \
   curl \
   wget \
-  netcat \
+  netcat-openbsd \
   procps \
   lsof
 ```
