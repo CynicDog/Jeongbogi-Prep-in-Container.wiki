@@ -4,26 +4,6 @@
 
 This project sets up a **lightweight Ubuntu container lab** for practicing Linux fundamentals and security-related command-line skills — all tailored for the **정보보안기사** certification, without the overhead of full virtual machines.
 
-## Check Shell Environment Variables
-
-Inside the container, you can inspect key environment variables:
-
-```bash
-root@48b8c0cccba8:~# echo $SHELL
-/bin/bash
-root@48b8c0cccba8:~# echo $HOME
-/root
-root@48b8c0cccba8:~# echo $PATH
-/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-root@48b8c0cccba8:~# echo $HOSTNAME
-48b8c0cccba8
-```
-
-* `$SHELL` shows the default shell program (usually bash).
-* `$HOME` indicates the current user’s home directory.
-* `$PATH` lists directories where the shell looks for executable files.
-* `$HOSTNAME` reveals the container’s hostname, useful for network and system identification.
-
 ## What is a Shellshock?
 
 _Shellshock_ is a critical security vulnerability discovered in 2014 that affects the **Bash shell** (Bourne Again Shell). It allows attackers to execute arbitrary commands on a system by exploiting how Bash processes environment variables.
