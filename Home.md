@@ -1,4 +1,4 @@
-### Welcome to the Jeongbogi-Prep-in-Container wiki!
+## Welcome to the Jeongbogi-Prep-in-Container wiki!
 
 **Jeongbogi** is a **syllabic acronym** commonly used in Korean, short for **정보보안기사** (*Engineer: Information Security*) — a national certification exam covering Linux, cybersecurity, and systems administration.
 
@@ -59,3 +59,21 @@ root@48b8c0cccba8:~# echo $HOSTNAME
 * `$HOME` indicates the current user’s home directory.
 * `$PATH` lists directories where the shell looks for executable files.
 * `$HOSTNAME` reveals the container’s hostname, useful for network and system identification.
+
+## What is a Shellshock?
+
+_Shellshock_ is a critical security vulnerability discovered in 2014 that affects the **Bash shell** (Bourne Again Shell). It allows attackers to execute arbitrary commands on a system by exploiting how Bash processes environment variables.
+
+You can simulate a vulnerable environment by crafting a malicious environment variable and triggering Bash to execute it:
+
+```bash
+env x='() { :;}; echo Vulnerable' bash -c "echo Test"
+```
+
+* If the output shows `Vulnerable` before `Test`, the Bash version is vulnerable.
+* If not, the Bash version has been patched.
+
+### Why it matters
+
+* Shellshock allows remote code execution on servers running vulnerable Bash versions.
+* It's critical for information security engineers to understand this vulnerability for detection and mitigation.
