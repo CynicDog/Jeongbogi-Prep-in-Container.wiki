@@ -39,3 +39,23 @@ apt update && apt install -y \
   lsof
 ```
 > These tools cover networking, debugging, file inspection, and other essentials for practicing exam tasks.
+
+## Check Shell Environment Variables
+
+Inside the container, you can inspect key environment variables:
+
+```bash
+root@48b8c0cccba8:~# echo $SHELL
+/bin/bash
+root@48b8c0cccba8:~# echo $HOME
+/root
+root@48b8c0cccba8:~# echo $PATH
+/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+root@48b8c0cccba8:~# echo $HOSTNAME
+48b8c0cccba8
+```
+
+* `$SHELL` shows the default shell program (usually bash).
+* `$HOME` indicates the current user’s home directory.
+* `$PATH` lists directories where the shell looks for executable files.
+* `$HOSTNAME` reveals the container’s hostname, useful for network and system identification.
