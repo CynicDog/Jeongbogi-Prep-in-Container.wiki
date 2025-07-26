@@ -1,4 +1,4 @@
-# Welcome to the Jeongbogi-Prep-in-Container wiki!
+### Welcome to the Jeongbogi-Prep-in-Container wiki!
 
 **Jeongbogi** is a **syllabic acronym** commonly used in Korean, short for **정보보안기사** (*Engineer: Information Security*) — a national certification exam covering Linux, cybersecurity, and systems administration.
 
