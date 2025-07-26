@@ -74,3 +74,68 @@ env x='() { :;}; echo Vulnerable' bash -c "echo Test"
 * If not, the Bash version has been patched.
 * Shellshock allows remote code execution on servers running vulnerable Bash versions.
 * It's critical for information security engineers to understand this vulnerability for detection and mitigation.
+
+
+## Learn Hard Links and Symbolic Links
+
+Linux provides two ways to create references to files: **hard links** and **symbolic links (symlinks)**. Here's how to practice both inside your container.
+
+### 1. Create a Test File
+
+```bash
+echo "Hello World!" > original.txt
+````
+
+### 2. Create a Hard Link
+
+```bash
+ln original.txt hardlink.txt
+```
+
+```bash
+ls -li
+```
+
+> `original.txt` and `hardlink.txt` will have the **same inode number**.
+> This means they both point to the **same data on disk**.
+> Editing or deleting one **doesn't affect** the other.
+
+```bash
+echo "updated!" >> hardlink.txt
+cat original.txt
+```
+
+> You'll see the change in both — because they are the **same file** at the filesystem level.
+
+### 3. Create a Symbolic Link
+
+```bash
+ln -s original.txt symlink.txt
+```
+
+```bash
+ls -l
+```
+
+> `symlink.txt` will show something like: `symlink.txt -> original.txt`.
+> It's just a **shortcut**, not the actual file.
+
+### 4. Delete the Original File
+
+```bash
+rm original.txt
+ls -l
+```
+
+> Now:
+>
+> * `hardlink.txt` still works (the data is still accessible).
+> * `symlink.txt` is **broken** — it points to a non-existent file.
+
+
+### ✅ Summary
+
+| Type          | Inode Shared?         | Survives if Original Deleted? | Can Link to Directory? |
+| ------------- | --------------------- | ----------------------------- | ---------------------- |
+| Hard Link     | ✅ Yes                 | ✅ Yes                         | ❌ Usually not allowed  |
+| Symbolic Link | ❌ No (points to path) | ❌ No (becomes broken)         | ✅ Yes                  |
