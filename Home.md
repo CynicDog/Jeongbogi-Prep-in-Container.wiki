@@ -1,0 +1,41 @@
+# Welcome to the Jeongbogi-Prep-in-Container wiki!
+
+**Jeongbogi** is a **syllabic acronym** commonly used in Korean, short for **정보보안기사** (*Engineer: Information Security*) — a national certification exam covering Linux, cybersecurity, and systems administration.
+
+This project sets up a **lightweight Ubuntu container lab** for practicing Linux fundamentals and security-related command-line skills — all tailored for the **정보보안기사** certification, without the overhead of full virtual machines.
+
+## Start the Container
+
+```bash
+docker run -it --rm \
+  --cap-add=NET_ADMIN \
+  --cap-add=SYS_PTRACE \
+  --security-opt seccomp=unconfined \
+  ubuntu bash
+````
+> This command launches a disposable Ubuntu container with elevated capabilities:
+>
+> * `--cap-add=NET_ADMIN` enables tools like `ip`, `iptables`, and `traceroute`
+> * `--cap-add=SYS_PTRACE` allows debugging tools like `strace` and `gdb`
+> * `--security-opt seccomp=unconfined` disables default syscall restrictions (needed for some lower-level commands)
+>
+> Ideal for security exam practice without installing anything heavy.
+
+## Install Essential Network Packages
+```
+apt update && apt install -y \
+  iproute2 \
+  iputils-ping \
+  net-tools \
+  traceroute \
+  tcpdump \
+  dnsutils \
+  nmap \
+  vim \
+  curl \
+  wget \
+  netcat \
+  procps \
+  lsof
+```
+> These tools cover networking, debugging, file inspection, and other essentials for practicing exam tasks.
