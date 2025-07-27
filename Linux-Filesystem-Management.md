@@ -261,14 +261,13 @@ root@9cc454c40622:/# umount -a
 root@9cc454c40622:/# umount -t ext4 -a
 ```
 
-
 ## Summary
 
-| Command  | Description             | Key Options                                                      |
-| -------- | ----------------------- | ---------------------------------------------------------------- |
-| `fdisk`  | Partitioning tool       | `-l`, `-v`, `-s`, `-d`, `-n`, `-p`                               |
-| `mkfs`   | Format partitions       | `-V`, `-t`, `-c`, `-l`, `-v`                                     |
-| `fsck`   | Filesystem check        | `-s`, `-t`, `-A`, `-N`, `-P`, `-R`, `-V`, `-a`, `-r`, `-n`, `-y` |
-| `mount`  | Mount partitions        | `-h`, `-V`, `-a`, `-f`, `-n`, `-r`, `-w`, `-t`, `-o`, `-v`       |
-| `fstab`  | Persistent mount config | (manual edits)                                                   |
-| `umount` | Unmount partitions      | `-n`, `-v`, `-a`, `-t`                                           |
+| Command  | Description                                    | Key Options and Meanings                                                                                                                                                                                                                                                                                                                |
+| -------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fdisk`  | Partitioning tool for managing disk partitions | <ul><li>`-l`: List partitions</li><li>`-v`: Show version</li><li>`-s`: Show size (in KB)</li><li>`-d`: Dump partition table</li><li>`-n`: New partition (interactive)</li><li>`-p`: Print partition table</li></ul>                                                                                                                     |
+| `mkfs`   | Create a new filesystem on a device            | <ul><li>`-V`: Show version</li><li>`-t`: Filesystem type</li><li>`-c`: Check for bad blocks</li><li>`-l`: Set label</li><li>`-v`: Verbose output</li></ul>                                                                                                                                                                              |
+| `fsck`   | Check and repair filesystem integrity          | <ul><li>`-s`: Serialize checks</li><li>`-t`: Filesystem type</li><li>`-A`: All in fstab</li><li>`-N`: Dry run</li><li>`-P`: Parallel check</li><li>`-R`: Skip root</li><li>`-V`: Verbose</li><li>`-a`: Auto fix</li><li>`-r`: Prompt before repair</li><li>`-n`: No changes (read-only)</li><li>`-y`: Assume "yes" to prompts</li></ul> |
+| `mount`  | Mount filesystems to directories               | <ul><li>`-h`: Help</li><li>`-V`: Show version</li><li>`-a`: Mount all from fstab</li><li>`-f`: Fake mount</li><li>`-n`: Don’t update mtab</li><li>`-r`: Read-only</li><li>`-w`: Read-write</li><li>`-t`: Filesystem type</li><li>`-o`: Mount options</li><li>`-v`: Verbose</li></ul>                                                    |
+| `fstab`  | Configuration file for persistent mounts       | <ul><li>Manual file — defines devices, mountpoints, and options</li></ul>                                                                                                                                                                                                                                                               |
+| `umount` | Unmount mounted filesystems                    | <ul><li>`-n`: Don’t update mtab</li><li>`-v`: Verbose</li><li>`-a`: Unmount all</li><li>`-t`: Filesystem type</li></ul>                                                                                                                                                                                                                 |
