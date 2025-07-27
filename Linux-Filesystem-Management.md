@@ -1,6 +1,6 @@
 This section walks you through essential Linux filesystem commands, with practical examples you can try inside a container or virtual machine. Tools covered: `fdisk`, `mkfs`, `fsck`, `mount`, `fstab`, and `umount`.
 
-## 1. Inspect Disks with `fdisk`
+## 1. `fdisk`: Inspect Disks 
 
 `fdisk` is used for viewing and editing disk partition tables.
 
@@ -58,7 +58,7 @@ root@9cc454c40622:/# fdisk -p /dev/sdb
 
 > Prints the current partition table (like `-l`, but cleaner format).
 
-## 2. Format Partitions with `mkfs`
+## 2. `mkfs`: Format Partitions 
 
 Use `mkfs` to create a new filesystem on a partition.
 
@@ -96,7 +96,7 @@ root@9cc454c40622:/# mkfs -v /dev/sdb1
 
 > Shows detailed output of the formatting process.
 
-## 3. Check and Repair with `fsck`
+## 3. `fsck`: Check and Repair 
 
 `fsck` is used to check the integrity of filesystems and repair errors.
 
@@ -152,7 +152,7 @@ root@9cc454c40622:/# fsck -n /dev/sdb1
 root@9cc454c40622:/# fsck -r /dev/sdb1
 ```
 
-## 4. Mount Filesystems with `mount`
+## 4. `mount`: Mount Filesystems
 
 ### Help and Version
 
@@ -203,7 +203,7 @@ root@9cc454c40622:/# mount -t ext4 /dev/sdb1 /mnt/test
 root@9cc454c40622:/# mount -o noexec,nosuid /dev/sdb1 /mnt/test
 ```
 
-## 5. Persistent Mounts with `/etc/fstab`
+## 5. `/etc/fstab`: Persistent Mounts
 
 The `/etc/fstab` file defines persistent mounts for devices.
 
@@ -223,7 +223,7 @@ root@9cc454c40622:/# mount -a
 
 > Useful after editing `/etc/fstab`.
 
-## 6. Unmount Filesystems with `umount`
+## 6. `umount`: Unmount Filesystems
 
 ### Unmount by Mount Point
 
